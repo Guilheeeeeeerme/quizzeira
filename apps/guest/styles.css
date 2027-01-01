@@ -1,0 +1,57 @@
+/**
+ * Linear-inspired design tokens (dark-only), copied from apps/web for the isolated guest.
+ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-base: #080a0a;
+  --surface-raised: #111213;
+  --surface-overlay: #191a1b;
+  --text-primary: #e2e4e3;
+  --text-secondary: #8a8f98;
+  --border-default: #2c2d31;
+  --accent: #5e6ad2;
+  --accent-foreground: #f4f5ff;
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --text-24: 1.5rem;
+  --text-16: 1rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --radius-md: 0.5rem;
+  --border-width: 0.0625rem;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--surface-base);
+  color: var(--text-primary);
+  padding: var(--space-6);
+}
+.guest-header {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+.guest-header h1 { margin: 0; font-size: var(--text-24); }
+.guest-header p { margin: 0; color: var(--text-secondary); }
+#notice { color: var(--text-secondary); }
+nav { display: flex; gap: var(--space-2); margin: var(--space-4) 0; }
+nav button {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+}
+article {
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
