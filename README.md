@@ -67,7 +67,7 @@ npm run db:seed -w @quizzeira/api
 
 - Agent map: [`CLAUDE.md`](CLAUDE.md) · [`AGENTS.md`](AGENTS.md)
 - Crawler SoT: [`docs/crawler-redesign-spec.md`](docs/crawler-redesign-spec.md)
-- Production deploy: app-owned GitHub Actions → GHCR → Dokploy; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- Production guest: static files on Hostinger Caddy at `https://concurseria.gflab.dev` (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md))
 
 ## Deployment
 
