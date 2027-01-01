@@ -1,0 +1,56 @@
+{
+  "notice": "Demo estática. O banco é um fixture ilustrativo. Nada foi ingerido, gerado ou publicado pelo pipeline.",
+  "brand": { "name": "Concurseria", "subtitle": "Gourmet" },
+  "topics": [
+    { "id": "demo-portugues", "name": "Demo — leitura de enunciado" },
+    { "id": "demo-logica", "name": "Demo — lógica de placa" },
+    { "id": "demo-info", "name": "Demo — noções de arquivo" }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "topicId": "demo-portugues",
+      "stem": "Questão ilustrativa: em um texto de demo, o que o visitante deve fazer nesta página?",
+      "choices": ["Ler o enunciado", "Enviar a resposta", "Criar uma conta", "Corrigir o quiz"]
+    },
+    {
+      "id": "q2",
+      "topicId": "demo-portugues",
+      "stem": "Questão ilustrativa: o aviso no topo existe para dizer que:",
+      "choices": [
+        "O banco é um fixture de demo",
+        "O edital oficial já foi publicado",
+        "A nota foi calculada",
+        "O crawler está no ar"
+      ]
+    },
+    {
+      "id": "q3",
+      "topicId": "demo-logica",
+      "stem": "Questão ilustrativa: se a página só permite leitura, qual ação está disponível?",
+      "choices": ["Ver as alternativas", "Marcar o gabarito", "Ver o resultado", "Pedir revisão"]
+    },
+    {
+      "id": "q4",
+      "topicId": "demo-info",
+      "stem": "Questão ilustrativa: onde ficam os dados desta demo?",
+      "choices": [
+        "No próprio site estático",
+        "No Postgres de Study",
+        "Em um banco remoto",
+        "Na API da VPS"
+      ]
+    },
+    {
+      "id": "q5",
+      "topicId": "demo-logica",
+      "stem": "Questão ilustrativa: recarregar a página deve:",
+      "choices": [
+        "Mostrar o mesmo fixture",
+        "Sortear questões novas",
+        "Pedir login",
+        "Enviar uma correção"
+      ]
+    }
+  ]
+}

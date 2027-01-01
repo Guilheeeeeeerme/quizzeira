@@ -31,6 +31,8 @@
     "test:quality": "node --import tsx --test \"apps/content-quality/src/**/*.spec.ts\"",
     "test:regression": "node --import tsx --test \"apps/content-quality/src/regression/**/*.spec.ts\"",
     "test:discovery": "node --import tsx --test \"apps/discovery-crawler/src/**/*.spec.ts\" \"apps/discovery-lifecycle/src/**/*.spec.ts\" \"apps/discovery-social-scout/src/**/*.spec.ts\" && npm run test -w @quizzeira/discovery-source-scout && npm run test -w @quizzeira/discovery-portal-monitor",
+    "test:guest": "npm run test -w @quizzeira/guest",
+    "build:guest": "npm run build -w @quizzeira/guest",
     "test:doc-processor": "cd apps/doc-processor && python3 -m pytest -q tests/ && PYTHONPATH=. python3 scripts/check_schema_contract.py",
     "db:migrate": "npm run db:migrate -w @quizzeira/api",
     "db:migrate:discovery": "npm run db:migrate -w @quizzeira/discovery-api",

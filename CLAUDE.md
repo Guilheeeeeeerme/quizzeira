@@ -8,10 +8,9 @@ Agent behavioral rules: see [AGENTS.md](./AGENTS.md). Concept map: [docs/ai-swe-
 
 | App | URL |
 | --- | --- |
-| Web | https://app.concurseria.ferredemo.dev |
-| API | https://api.concurseria.ferredemo.dev |
+| Guest | https://concurseria.gflab.dev |
 
-Production deploys use this repo's **Deploy quizzeira** workflow (GitHub Actions → GHCR → Dokploy, `deploy/compose.prod.yml`) and **Pages + edge** workflow (Cloudflare Pages/Workers). Infra owns shared host operations; do not add a competing deployment path. Study/Discovery/Content Postgres run on Hostinger VPS; workers call Gemini and JEV directly. See [deploy/README.md](./deploy/README.md) and [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md).
+The public guest is a static Concurseria demo on Hostinger Caddy. No login, API, database, crawler, or edge Worker. Retired hosts `*.concurseria.ferredemo.dev` stay offline. See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md).
 
 User-facing brand is **Concurseria** (subtitle **Gourmet**). Engineering names (`quizzeira` schemas, packages, GHCR paths) stay as-is.
 

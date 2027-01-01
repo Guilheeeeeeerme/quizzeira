@@ -1,27 +1,13 @@
-# Quizzeira web (Cloudflare Pages) + edge watchdog Worker.
-# Pages project: `quizzeira-web` (custom domain app.concurseria.ferredemo.dev).
-# Worker: `quizzeira-edge-watchdog` (KV already bound in
-# edge/edge-watchdog/wrangler.toml).
-#
-# Worker secrets WATCH_TARGETS / ALERT_WEBHOOK / WATCH_SECRET are NOT managed
-# here — `wrangler deploy` does not touch them; set/rotate them in the
-# Cloudflare dashboard or with `npx wrangler secret put <NAME>` for
-# quizzeira-edge-watchdog (see deploy/README.md).
+# Build the Concurseria guest static demo. Cloudflare Pages and the edge
+# Worker are not publication targets. Hostinger Caddy serves the guest.
 name: Pages + edge
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: pages-quizzeira
   cancel-in-progress: true
-
-env:
-  API_ORIGIN: https://api.concurseria.ferredemo.dev
 
 jobs:
   pages:
@@ -34,37 +20,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm run build -w @quizzeira/shared
-      - name: build web
-        working-directory: apps/web
-        env:
-          VITE_API_ORIGIN: ${{ env.API_ORIGIN }}
-        run: npm run build
-      - name: Deploy to Pages (quizzeira-web)
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        # Explicit branch: workflow_dispatch checkouts are detached HEAD, which
-        # Wrangler otherwise treats as preview branch "head" (custom domains 404).
-        run: npx --yes wrangler@^4 pages deploy apps/web/dist --project-name=quizzeira-web --branch=main
-
-  worker:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
-        with:
-          node-version: 22
-      - name: typecheck
-        working-directory: edge/edge-watchdog
+      - name: Build guest
+        run: npm run build -w @quizzeira/guest
+      - name: Refuse Pages publication
         run: |
-          # edge-watchdog is not a workspace member; install a local toolchain.
-          npm install --no-save --no-audit --no-fund typescript tsx @cloudflare/workers-types
-          npx tsc --noEmit -p tsconfig.json
-      - name: Deploy edge-watchdog Worker
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@^4 deploy
-        working-directory: edge/edge-watchdog
+          set -euo pipefail
+          echo "::error::Pages publication is retired. This workflow does not deploy quizzeira-web, a new Pages project, or the edge watchdog. Publish the guest on Hostinger Caddy at https://concurseria.gflab.dev."
+          exit 1

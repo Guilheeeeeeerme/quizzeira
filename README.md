@@ -12,8 +12,9 @@ Concurso-only study platform: continuous **Ingestion** of public exams → **Ext
 
 | Application | URL |
 | --- | --- |
-| Web | https://app.concurseria.ferredemo.dev |
-| API | https://api.concurseria.ferredemo.dev |
+| Guest demo | https://concurseria.gflab.dev |
+
+Static guest on Hostinger. No login, API, or crawler. Retired `*.concurseria.ferredemo.dev` hosts stay offline.
 
 ## Technical docs (GitHub Pages)
 
@@ -70,4 +71,4 @@ npm run db:seed -w @quizzeira/api
 
 ## Deployment
 
-Push to `main` → **Deploy quizzeira** builds to GHCR and deploys through Dokploy; **Pages + edge** publishes the web app and watchdog. Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+The guest is published by the operator onto Hostinger Caddy. `deploy.yml` and `pages.yml` do not deploy Dokploy, Pages, or the edge Worker. Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
